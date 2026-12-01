@@ -69,6 +69,13 @@ const typingStrings = [title, subtitle].filter((s): s is string => Boolean(s));
 const ariaLabel = typingStrings.join('. ');
 ---
 
+<link
+  rel="preload"
+  as="image"
+  href={resolvedImage}
+  type={typeof image === 'string' ? undefined : 'image/avif'}
+  fetchpriority="high"
+/>
 <div class="banner" style={style} data-static-focal={hasCustomFocal || undefined}>
   {imageAlt && <span class="sr-only">{imageAlt}</span>}
   <slot name="backdrop" />
@@ -83,6 +90,11 @@ const ariaLabel = typingStrings.join('. ');
       >
         {typingStrings.join(' · ')}
       </span>
+      {typingStrings.map((s) => (
+        <span class="banner__typing-sizer" aria-hidden="true">
+          {s}
+        </span>
+      ))}
     </h1>
     <slot />
   </div>
@@ -176,6 +188,43 @@ const ariaLabel = typingStrings.join('. ');
     font-size: clamp(2rem, 6vw, 3.5rem);
     font-weight: 800;
     letter-spacing: -0.02em;
+  }
+
+  .banner__typing-sizer {
+    display: none;
+  }
+
+  /* Hidden copies of every string share one grid cell and set the h1's
+     height to the tallest one; the typed span has no height of its own, so
+     typing never moves the content below. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .banner__content h1 {
+      display: grid;
+    }
+
+    .banner__content h1 .banner__typing,
+    .banner__content h1 .banner__typing-sizer {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+
+    .banner__content h1 .banner__typing {
+      height: 0;
+    }
+
+    .banner__content h1 .banner__typing-sizer {
+      display: block;
+      visibility: hidden;
+    }
+
+    /* Same box as the typing cursor below, so both wrap at the same width. */
+    .banner__content h1 .banner__typing-sizer::after {
+      content: '';
+      display: inline-block;
+      width: 0.09em;
+      height: 0.85em;
+      margin-left: 0.1em;
+    }
   }
 
   /* Gradient tiles seamlessly at 200% (both edges are --color-fg), so the
