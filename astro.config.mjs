@@ -28,6 +28,9 @@ export default defineConfig({
     '/de/impressum': '/de/imprint',
     '/rr': 'https://www.youtube.com/watch?v=oHg5SJYRHA0',
   },
+  // Every page's CSS is a few KiB; a separate file costs a render-blocking
+  // round trip that outweighs caching it.
+  build: { inlineStylesheets: 'always' },
   fonts: [
     {
       provider: fontProviders.google(),
