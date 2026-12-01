@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { useTranslations, defaultLocale, getLocaleAgnosticPath, type Locale } from '@/i18n/ui';
 import LangToggle from './LangToggle.astro';
 import CommandPalette from './CommandPalette.astro';
-import logoImg from '@/assets/logo/icon_50.png';
+import logoImg from '@/assets/logo/icon.png';
 
 const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
 const t = useTranslations(locale);
@@ -27,7 +27,7 @@ function isActive(path: string): boolean {
 <nav class="navbar">
   <div class="navbar__container">
     <a href={getRelativeLocaleUrl(locale, '/')}>
-      <Image class="navbar__logo" src={logoImg} width={50} height={50} alt="logo" />
+      <Image class="navbar__logo" src={logoImg} width={50} height={50} densities={[1, 2]} alt="logo" />
     </a>
     <input type="checkbox" id="mobile-menu-toggle" class="navbar__toggle-input" aria-label="Toggle menu" />
     <label for="mobile-menu-toggle" class="navbar__toggle" aria-hidden="true">
