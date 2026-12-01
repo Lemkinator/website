@@ -13,10 +13,21 @@
     const start = () => {
       import('@/scripts/backdrop').then((mod) => mod.initBackdrop(canvas));
     };
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(start, { timeout: 2000 });
+    // Creating the WebGL context occupies the GPU process, which stalls every
+    // paint of the page for seconds on software GL. Start only once the loaded
+    // page has been presented.
+    const startWhenIdle = () => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(start, { timeout: 2000 });
+      } else {
+        setTimeout(start, 200);
+      }
+    };
+    const afterPaint = () => requestAnimationFrame(() => requestAnimationFrame(startWhenIdle));
+    if (document.readyState === 'complete') {
+      afterPaint();
     } else {
-      setTimeout(start, 200);
+      window.addEventListener('load', afterPaint, { once: true });
     }
   }
 </script>
