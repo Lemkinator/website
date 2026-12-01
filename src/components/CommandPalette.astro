@@ -41,7 +41,7 @@ const actions: Command[] = [
 const commands = [...pages, ...projectCommands, ...actions];
 ---
 
-<button type="button" class="command-trigger" data-command-trigger aria-label={t('command.trigger')}>
+<button type="button" class="command-trigger" data-command-trigger aria-keyshortcuts="Control+K">
   <span>{t('command.trigger')}</span>
   <span class="command-trigger__keys">
     <kbd>Ctrl</kbd>
