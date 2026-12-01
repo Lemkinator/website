@@ -78,3 +78,13 @@ nothing raster remains served as-is from those paths. The `.mp4`/`.webm` gallery
 same `public/images/apps/**` and `public/images/media/**` paths are still served as-is; Astro has
 no equivalent optimization pipeline for video, so migrating those is a separate, not-yet-started
 follow-up.
+
+## Search and speed checks
+
+- **PageSpeed Insights API** (`pagespeedonline/v5/runPagespeed`): the key is in the Windows user environment
+  variable `PSI_API_KEY`. Calls without a key hit a shared daily quota and fail.
+- **Search Console API**: needs the service account key at `~/.gsc-key.json` (outside the repo); an API key does
+  not work. The account can read the `sc-domain:leonard-lemke.com` property.
+- `sitemap-index.xml` is submitted in Search Console. `@astrojs/sitemap` regenerates it on every build and Google
+  refetches it, so resubmit only if its URL changes.
+- GitHub Pages serves every asset with a 10-minute cache lifetime. PageSpeed flags it; no code change fixes it.
