@@ -15,6 +15,8 @@ const apps = defineCollection({
       slug: z.string(),
       name: z.string(),
       tagline: z.string(),
+      seoTitle: z.string().optional(),
+      seoDescription: z.string().optional(),
       date: z.coerce.date(),
       tags: z.array(z.string()).default([]),
       icon: image(),
