@@ -27,8 +27,6 @@ const apps = defineCollection({
       bannerImageAlt: z.string(),
       playStoreUrl: z.url().optional(),
       githubUrl: z.url().optional(),
-      // Display text only (e.g. "7000 +"), not a live analytics figure.
-      downloads: z.string().optional(),
       privacyPolicy: z
         .object({
           contactEmail: z.email(),
@@ -57,8 +55,6 @@ const media = defineCollection({
       // also the EU AI Act Art. 50(4) disclosure for the AI-generated
       // banner artwork.
       bannerImageAlt: z.string(),
-      // Display text only, not a live analytics figure.
-      views: z.string().optional(),
     }),
 });
 

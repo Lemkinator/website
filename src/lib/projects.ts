@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Locale } from '@/i18n/ui';
+import { APP_DOWNLOADS, MEDIA_VIEWS } from '@/lib/stats';
 
 export interface ProjectCard {
   href: string;
@@ -55,7 +56,7 @@ export async function getAppCards(locale: Locale): Promise<ProjectCard[]> {
       date: app.data.date,
       dateLabel: app.data.date.toLocaleDateString(dateLocale, { month: 'short', year: 'numeric' }),
       interactionIcon: 'download' as const,
-      interactionText: app.data.downloads,
+      interactionText: APP_DOWNLOADS[app.data.slug],
       tags: app.data.tags,
       transitionName: `proj-app-${app.data.slug}`,
     }))
@@ -79,7 +80,7 @@ export async function getMediaCards(locale: Locale): Promise<ProjectCard[]> {
         year: 'numeric',
       }),
       interactionIcon: 'eye' as const,
-      interactionText: project.data.views,
+      interactionText: MEDIA_VIEWS[project.data.slug],
       tags: project.data.tags,
       transitionName: `proj-media-${project.data.slug}`,
       previewVideo: MEDIA_PREVIEW_VIDEO[project.data.slug],
