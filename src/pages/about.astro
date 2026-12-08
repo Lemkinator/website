@@ -5,14 +5,13 @@ import Giscus from '@/components/Giscus.astro';
 import Gallery from '@/components/Gallery.astro';
 import Banner from '@/components/Banner.astro';
 import bannerImg from '@/assets/about/banner.jpg';
-import ogImg from '@/assets/about/me2.jpg';
-import meImg from '@/assets/about/me.jpg';
+import me1Img from '@/assets/about/me1.jpg';
+import me2Img from '@/assets/about/me2.jpg';
 import me3Img from '@/assets/about/me3.jpg';
 import me4Img from '@/assets/about/me4.jpg';
-import me5Img from '@/assets/about/me5.jpg';
 ---
 
-<BaseLayout title="Leonard Lemke" description="About Me" image={ogImg}>
+<BaseLayout title="Leonard Lemke" description="About Me" image={bannerImg}>
   <Banner
     image={bannerImg}
     title="About"
@@ -29,10 +28,10 @@ import me5Img from '@/assets/about/me5.jpg';
       program apps for Android in OneUI-Design or edit videos that I record with my racing drone.
     </p>
     <Gallery>
-      <Image src={meImg} alt="" />
-      <Image src={me3Img} alt="" />
-      <Image src={me4Img} alt="" />
-      <Image src={me5Img} alt="" />
+      <Image src={me1Img} alt="" width={480} densities={[1, 2]} />
+      <Image src={me2Img} alt="" width={480} densities={[1, 2]} />
+      <Image src={me3Img} alt="" width={480} densities={[1, 2]} />
+      <Image src={me4Img} alt="" width={480} densities={[1, 2]} />
     </Gallery>
 
     <div id="experience" class="section-gap">
