@@ -6,12 +6,11 @@ import { useTranslations, defaultLocale, type Locale } from '@/i18n/ui';
 interface Props {
   appName: string;
   lastUpdated: Date;
-  icon: ImageMetadata;
   bannerImage: ImageMetadata;
   bannerImageAlt: string;
 }
 
-const { appName, lastUpdated, icon, bannerImage, bannerImageAlt } = Astro.props;
+const { appName, lastUpdated, bannerImage, bannerImageAlt } = Astro.props;
 const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
 const t = useTranslations(locale);
 
@@ -22,7 +21,11 @@ const dateFormatted = new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-US
 }).format(lastUpdated);
 ---
 
-<BaseLayout title={`${appName}: ${t('privacy.title')}`} description={`${appName} ${t('privacy.title')}`} image={icon}>
+<BaseLayout
+  title={`${appName}: ${t('privacy.title')}`}
+  description={`${appName} ${t('privacy.title')}`}
+  image={bannerImage}
+>
   <Banner image={bannerImage} title={appName} subtitle={t('privacy.title')} imageAlt={bannerImageAlt} />
 
   <div class="content">

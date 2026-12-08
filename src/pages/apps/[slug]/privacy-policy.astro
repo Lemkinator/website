@@ -11,17 +11,11 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { name, icon, bannerImage, bannerImageAlt } = entry.data;
+const { name, bannerImage, bannerImageAlt } = entry.data;
 const { contactEmail, lastUpdated, includesPlayGamesSection } = entry.data.privacyPolicy!;
 ---
 
-<PrivacyPolicyLayout
-  appName={name}
-  lastUpdated={lastUpdated}
-  icon={icon}
-  bannerImage={bannerImage}
-  bannerImageAlt={bannerImageAlt}
->
+<PrivacyPolicyLayout appName={name} lastUpdated={lastUpdated} bannerImage={bannerImage} bannerImageAlt={bannerImageAlt}>
   <h2>App</h2>
   <p>{name}</p>
 
