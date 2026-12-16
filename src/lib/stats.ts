@@ -10,6 +10,8 @@ export const MEDIA_VIEWS: Record<string, string> = {
   '2000': '100 +',
   accelerate: '5000 +',
   'cala-del-forte-ventimiglia': '1000 +',
+  crestatx: '80 +',
+  formentor: '200 +',
   'les-issambres': '100 +',
   'light-utopia': '1000 +',
   'san-gottardo': '1000 +',
