@@ -31,7 +31,7 @@ Two collections, each with `en/` and `de/` subdirectories under `src/content/<co
   privacy-policy pages are one template, not 5 separate files.
 - **`media`**: the FPV/cinematic video projects (2000, accelerate, light-utopia, ventimiglia,
   san-gottardo, cala-del-forte-ventimiglia, st-tropez, les-issambres, crestatx,
-  formentor, es-colomer, platja-de-muro).
+  formentor, es-colomer, platja-de-muro, albercutx, workation-26).
 
 Both collections use a `glob` loader with a custom `generateId` (see `content.config.ts`);
 **do not remove it**. Without it, `en/foo.mdx` and `de/foo.mdx` both get id `"foo"` and silently

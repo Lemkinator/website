@@ -34,6 +34,8 @@ const MEDIA_PREVIEW_VIDEO: Partial<Record<string, string>> = {
   formentor: '/media/formentor/formentor-1',
   'es-colomer': '/media/es-colomer/es-colomer-1',
   'platja-de-muro': '/media/platja-de-muro/platja-de-muro-1',
+  albercutx: '/media/albercutx/albercutx-1',
+  'workation-26': '/media/workation-26/workation-26-1',
 };
 
 export const MEDIA_BANNER_FOCAL_POSITION: Partial<Record<string, string>> = {
