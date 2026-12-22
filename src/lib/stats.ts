@@ -18,7 +18,7 @@ export const MEDIA_VIEWS: Record<string, string> = {
   'light-utopia': '1000 +',
   'platja-de-muro': '100 +',
   'san-gottardo': '1000 +',
-  'st-tropez': '100 +',
+  'st-tropez': '1000 +',
   ventimiglia: '100 +',
   'workation-26': '10 +',
 };

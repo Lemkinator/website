@@ -37,6 +37,12 @@ Both collections use a `glob` loader with a custom `generateId` (see `content.co
 **do not remove it**. Without it, `en/foo.mdx` and `de/foo.mdx` both get id `"foo"` and silently
 collide (last one loaded wins), because the default id is just the basename.
 
+## View counts
+
+`npm run views` sets `MEDIA_VIEWS` in `src/lib/stats.ts` to the current YouTube counts, rounded down
+to the first digit, and prints every old and new value (`-- --dry` writes nothing). It reads the video
+ids from `src/content/media/en` and needs `yt-dlp` on the PATH. Never edit `MEDIA_VIEWS` by hand.
+
 ## Design system
 
 - `src/styles/tokens.css`: design tokens (colors via `light-dark()`, spacing, radii, shadows).
