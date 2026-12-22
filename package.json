@@ -13,7 +13,7 @@
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "views": "node scripts/update-views.mjs"
+    "stats": "node scripts/update-stats.mjs"
   },
   "repository": {
     "type": "git",
