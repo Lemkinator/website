@@ -1,5 +1,5 @@
 export const APP_DOWNLOADS: Record<string, string> = {
-  geticon: '15K +',
+  geticon: '17K +',
   nakbuch: '8000 +',
   oneurl: '90K +',
   studiportal: '400',

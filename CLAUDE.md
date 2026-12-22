@@ -37,11 +37,10 @@ Both collections use a `glob` loader with a custom `generateId` (see `content.co
 **do not remove it**. Without it, `en/foo.mdx` and `de/foo.mdx` both get id `"foo"` and silently
 collide (last one loaded wins), because the default id is just the basename.
 
-## View counts
+## Download and view counts
 
-`npm run views` sets `MEDIA_VIEWS` in `src/lib/stats.ts` to the current YouTube counts, rounded down
-to the first digit, and prints every old and new value (`-- --dry` writes nothing). It reads the video
-ids from `src/content/media/en` and needs `yt-dlp` on the PATH. Never edit `MEDIA_VIEWS` by hand.
+`npm run stats` updates `src/lib/stats.ts` from the Play Store and YouTube and prints every old and
+new value (`-- --dry` writes nothing). It needs `yt-dlp` on the PATH.
 
 ## Design system
 
