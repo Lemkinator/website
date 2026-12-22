@@ -62,7 +62,12 @@ const next = { ...current };
 for (const [slug, ids] of Object.entries(idsBySlug)) {
   // An entry with a trailer embeds two videos; the card shows the most watched one.
   const count = Math.max(...ids.map((id) => views[id]));
-  if (count > 0) next[slug] = label(count);
+  // A card without a count looks better than one with '0 +'.
+  if (count === 0) {
+    console.log(`  ${slug.padEnd(28)} no views yet, left out`);
+    continue;
+  }
+  next[slug] = label(count);
   const before = current[slug] ?? '(none)';
   const mark = next[slug] === current[slug] ? ' ' : '*';
   console.log(`${mark} ${slug.padEnd(28)} ${String(count).padStart(6)} views  ${before} -> ${next[slug]}`);
