@@ -17,10 +17,10 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, description, bannerImage, bannerImageAlt } = entry.data;
+const { title, intro, music, bannerImage, bannerImageAlt } = entry.data;
 ---
 
-<ProjectLayout title={title} description={description} image={bannerImage}>
+<ProjectLayout title={title} description={intro} image={bannerImage}>
   <Banner
     image={bannerImage}
     title={title}
@@ -31,6 +31,8 @@ const { title, description, bannerImage, bannerImageAlt } = entry.data;
   />
 
   <div class="content">
+    <p>{intro}</p>
+    <p>Musik: {music}</p>
     <Content />
   </div>
 </ProjectLayout>

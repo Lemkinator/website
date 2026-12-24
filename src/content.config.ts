@@ -47,6 +47,8 @@ const media = defineCollection({
       slug: z.string(),
       title: z.string(),
       description: z.string(),
+      intro: z.string(),
+      music: z.string(),
       date: z.coerce.date(),
       tags: z.array(z.string()).default([]),
       // Deliberately not the AI-generated banner: a small grid thumbnail
