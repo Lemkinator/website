@@ -1,0 +1,24 @@
+---
+import { defaultLocale, type Locale } from '@/i18n/ui';
+
+const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
+---
+
+{locale === 'de' ? (
+  <>
+    <h3>Android-Sicherung</h3>
+    <p>
+      Wenn die Sicherung in Ihren Android-Einstellungen an ist, speichert Android die Daten dieser App in Ihrem
+      Google-Konto. Android kann sie auch auf ein neues Handy kopieren. Der Entwickler hat keinen Zugriff darauf. Sie
+      können die Sicherung in den Android-Einstellungen ausschalten.
+    </p>
+  </>
+) : (
+  <>
+    <h3>Android backup</h3>
+    <p>
+      If backup is on in your Android settings, Android saves this app's data to your Google account. It can also copy
+      the data to a new phone. The developer has no access to it. You can turn the backup off in the Android settings.
+    </p>
+  </>
+)}

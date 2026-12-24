@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import AndroidBackup from '@/components/AndroidBackup.astro';
 import PrivacyPolicyLayout from '@/layouts/PrivacyPolicyLayout.astro';
 
 export async function getStaticPaths() {
@@ -12,7 +13,14 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { name, bannerImage, bannerImageAlt } = entry.data;
-const { contactEmail, lastUpdated, includesPlayGamesSection } = entry.data.privacyPolicy!;
+const {
+  contactEmail,
+  lastUpdated,
+  includesPlayGamesSection,
+  includesLinkShorteningSection,
+  includesInstalledAppsNote,
+  includesAndroidBackupSection,
+} = entry.data.privacyPolicy!;
 ---
 
 <PrivacyPolicyLayout appName={name} lastUpdated={lastUpdated} bannerImage={bannerImage} bannerImageAlt={bannerImageAlt}>
@@ -66,11 +74,74 @@ const { contactEmail, lastUpdated, includesPlayGamesSection } = entry.data.priva
         If Google collects Play Games Services data for an individual game, users can delete the data through their{' '}
         <a href="https://play.google.com/games/profile">Play Games profile</a>.
       </p>
+      {includesAndroidBackupSection && <AndroidBackup />}
+    </>
+  ) : includesLinkShorteningSection ? (
+    <>
+      <h2>Privacy Information</h2>
+      <p>
+        OneURL shortens links with the help of other services. For this, the app sends the link you enter to them. The
+        app has no ads and no analytics, and it needs no account. It does not send your links to a server of the
+        developer.
+      </p>
+      <h3>When you shorten a link</h3>
+      <p>The app sends your link to these receivers:</p>
+      <ul>
+        <li>
+          <strong>The website of the link</strong>, to read the page title.
+        </li>
+        <li>
+          <strong>URLhaus (abuse.ch)</strong>, to check the link for malware. The check runs before the link is
+          shortened.
+        </li>
+        <li>
+          <strong>The shortening service you chose</strong>, together with your custom alias, if you entered one. The
+          app shows the available services and links to their websites.
+        </li>
+      </ul>
+      <p>
+        Each receiver also sees your IP address and technical data about your device, such as the Android version. The
+        receivers can store this data. Their own privacy policies apply. Many short links are public, so do not shorten
+        links with private content.
+      </p>
+      <h3>When you open a saved link in the app</h3>
+      <p>
+        For some services, the app asks the service how often the short link was visited. For this, it sends the short
+        link.
+      </p>
+      <h3>Google Play</h3>
+      <p>
+        The app uses Google Play to look for updates and to ask for a review. Google handles this data under its own
+        privacy policy.
+      </p>
+      <h3>Data on your device</h3>
+      <p>
+        The app stores your links, titles, descriptions and settings on your device. Links can also appear in the system
+        log of your device.
+      </p>
+      {includesAndroidBackupSection && <AndroidBackup />}
+      <h3>Data encryption</h3>
+      <p>
+        The app connects to the shortening services and to URLhaus over HTTPS. If your link starts with http://, the
+        request for the page title can be unencrypted on Android 8.
+      </p>
+      <h3>Data deletion</h3>
+      <p>
+        You can delete each link in the app. This does not delete the short link at the service. To delete it there,
+        contact the service. If you uninstall the app, its data on your device is deleted.
+      </p>
     </>
   ) : (
     <>
       <h2>Privacy Information</h2>
       <p>The app does not collect or share user data.</p>
+      {includesInstalledAppsNote && (
+        <p>
+          To show the icons, the app reads the list of apps installed on your device. This list does not leave your
+          device.
+        </p>
+      )}
+      {includesAndroidBackupSection && <AndroidBackup />}
     </>
   )}
 

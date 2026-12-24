@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import AndroidBackup from '@/components/AndroidBackup.astro';
 import PrivacyPolicyLayout from '@/layouts/PrivacyPolicyLayout.astro';
 
 export async function getStaticPaths() {
@@ -12,7 +13,14 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { name, bannerImage, bannerImageAlt } = entry.data;
-const { contactEmail, lastUpdated, includesPlayGamesSection } = entry.data.privacyPolicy!;
+const {
+  contactEmail,
+  lastUpdated,
+  includesPlayGamesSection,
+  includesLinkShorteningSection,
+  includesInstalledAppsNote,
+  includesAndroidBackupSection,
+} = entry.data.privacyPolicy!;
 ---
 
 <PrivacyPolicyLayout appName={name} lastUpdated={lastUpdated} bannerImage={bannerImage} bannerImageAlt={bannerImageAlt}>
@@ -68,11 +76,74 @@ const { contactEmail, lastUpdated, includesPlayGamesSection } = entry.data.priva
         Wenn Google Play Games Services-Daten für ein einzelnes Spiel sammelt, können die Nutzer die Daten über ihr{' '}
         <a href="https://play.google.com/games/profile">Play Spiele-Profil</a> löschen.
       </p>
+      {includesAndroidBackupSection && <AndroidBackup />}
+    </>
+  ) : includesLinkShorteningSection ? (
+    <>
+      <h2>Informationen zum Datenschutz</h2>
+      <p>
+        OneURL kürzt Links mit Hilfe anderer Dienste. Dafür sendet die App den eingegebenen Link an diese Dienste. Die
+        App enthält keine Werbung und keine Analyse-Dienste und braucht kein Konto. Sie sendet Ihre Links nicht an einen
+        Server des Entwicklers.
+      </p>
+      <h3>Wenn Sie einen Link kürzen</h3>
+      <p>Die App sendet Ihren Link an diese Empfänger:</p>
+      <ul>
+        <li>
+          <strong>Die Website des Links</strong>, um den Seitentitel zu lesen.
+        </li>
+        <li>
+          <strong>URLhaus (abuse.ch)</strong>, um den Link auf Schadsoftware zu prüfen. Die Prüfung läuft vor dem
+          Kürzen.
+        </li>
+        <li>
+          <strong>Den gewählten Kurz-URL-Dienst</strong>, zusammen mit Ihrem eigenen Kürzel, falls Sie eines eingeben.
+          Die App zeigt die verfügbaren Dienste und verlinkt deren Websites.
+        </li>
+      </ul>
+      <p>
+        Jeder Empfänger sieht auch Ihre IP-Adresse und technische Daten Ihres Geräts, zum Beispiel die Android-Version.
+        Die Empfänger können diese Daten speichern. Es gelten deren Datenschutzerklärungen. Viele Kurzlinks sind
+        öffentlich. Kürzen Sie deshalb keine Links mit privaten Inhalten.
+      </p>
+      <h3>Wenn Sie einen gespeicherten Link in der App öffnen</h3>
+      <p>
+        Bei einigen Diensten fragt die App ab, wie oft der Kurzlink besucht wurde. Dafür sendet sie den Kurzlink an den
+        Dienst.
+      </p>
+      <h3>Google Play</h3>
+      <p>
+        Die App nutzt Google Play, um nach Updates zu suchen und um eine Bewertung zu bitten. Google verarbeitet diese
+        Daten nach seiner eigenen Datenschutzerklärung.
+      </p>
+      <h3>Daten auf Ihrem Gerät</h3>
+      <p>
+        Die App speichert Ihre Links, Titel, Beschreibungen und Einstellungen auf Ihrem Gerät. Links können auch im
+        Systemprotokoll Ihres Geräts stehen.
+      </p>
+      {includesAndroidBackupSection && <AndroidBackup />}
+      <h3>Datenverschlüsselung</h3>
+      <p>
+        Die App verbindet sich mit den Kurz-URL-Diensten und mit URLhaus über HTTPS. Wenn Ihr Link mit http:// beginnt,
+        kann die Abfrage des Seitentitels unter Android 8 unverschlüsselt sein.
+      </p>
+      <h3>Löschung von Daten</h3>
+      <p>
+        Sie können jeden Link in der App löschen. Der Kurzlink beim Dienst bleibt dabei bestehen. Für die Löschung dort
+        wenden Sie sich an den Dienst. Wenn Sie die App deinstallieren, werden ihre Daten auf Ihrem Gerät gelöscht.
+      </p>
     </>
   ) : (
     <>
       <h2>Informationen zum Datenschutz</h2>
       <p>Die App erhebt oder teilt keine Nutzerdaten.</p>
+      {includesInstalledAppsNote && (
+        <p>
+          Um die Icons anzuzeigen, liest die App die Liste der installierten Apps auf Ihrem Gerät. Diese Liste verlässt
+          Ihr Gerät nicht.
+        </p>
+      )}
+      {includesAndroidBackupSection && <AndroidBackup />}
     </>
   )}
 

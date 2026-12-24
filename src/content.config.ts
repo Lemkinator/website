@@ -35,6 +35,9 @@ const apps = defineCollection({
           lastUpdated: z.coerce.date(),
           // Sudoku is the one outlier with an extra Play Games account section.
           includesPlayGamesSection: z.boolean().default(false),
+          includesLinkShorteningSection: z.boolean().default(false),
+          includesInstalledAppsNote: z.boolean().default(false),
+          includesAndroidBackupSection: z.boolean().default(false),
         })
         .optional(),
     }),
