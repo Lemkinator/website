@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Banner from '@/components/Banner.astro';
+import bannerImg from '@/assets/imprint/banner.jpg';
+---
+
+<BaseLayout
+  title="Privacy – Leonard Lemke"
+  description="Which data this website processes and which rights you have."
+  image={bannerImg}
+>
+  <Banner
+    image={bannerImg}
+    title="Privacy"
+    imageAlt="AI-generated abstract artwork of glowing document panels floating in space"
+  />
+  <div class="content">
+    <p>This website has no ads and no tracking cookies. Here is which data it still processes, and why.</p>
+
+    <h2>Responsible person</h2>
+    <p>
+      Leonard Lemke, e-mail: <a href="mailto:contact@leonard-lemke.com">contact@leonard-lemke.com</a>
+    </p>
+
+    <h2>Visiting the website</h2>
+    <p>
+      This website runs on GitHub Pages, a service of GitHub, Inc., USA. GitHub stores your IP address on each visit to
+      keep the service secure. The legal basis is my legitimate interest in a secure and reliable website (Art. 6(1)(f)
+      GDPR). Read more in the{' '}
+      <a
+        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub privacy statement
+      </a>
+      .
+    </p>
+
+    <h2>Visitor statistics</h2>
+    <p>
+      GoatCounter, a service operated from Ireland, counts page views. It records the page, the referring page, browser,
+      operating system, screen size, language and country. GoatCounter sets no cookies and does not store your IP
+      address permanently. To recognise repeated views, it keeps the IP address and browser identifier in memory for up
+      to eight hours.
+    </p>
+    <p>
+      The legal basis is my legitimate interest in knowing which content people read (Art. 6(1)(f) GDPR). Read more in
+      the{' '}
+      <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">
+        GoatCounter privacy policy
+      </a>
+      .
+    </p>
+
+    <h2>Comments</h2>
+    <p>
+      Comments load only after you click “Load comments” or allow direct loading. With that click you agree that your
+      browser connects to giscus (hosted by Vercel, USA) and GitHub. Both receive your IP address.
+    </p>
+    <p>
+      To write a comment, you sign in with your GitHub account. giscus then stores a sign-in token in your browser's
+      local storage. Your comment, GitHub name and profile picture are public on GitHub until you delete the comment.
+    </p>
+    <p>
+      The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG). Read more in the{' '}
+      <a href="https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md" target="_blank" rel="noopener noreferrer">
+        giscus privacy policy
+      </a>
+      .
+    </p>
+
+    <h2>YouTube videos</h2>
+    <p>
+      Videos load only after you click play or allow direct loading. Until then you see a preview image from this
+      website. With that click you agree that your browser connects to YouTube. YouTube receives your IP address and
+      details about your browser and the page, and can store data on your device. This website uses YouTube's
+      privacy-enhanced mode.
+    </p>
+    <p>
+      The provider is Google Ireland Limited, Ireland. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1)
+      TDDDG). Read more in the{' '}
+      <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">
+        Google privacy policy
+      </a>
+      .
+    </p>
+
+    <h2>Saved consent</h2>
+    <p>
+      If you choose so, this website loads videos or comments directly in future. Your browser remembers this choice and
+      your answer in the consent banner in local storage until you turn it off here or clear your browser data:
+    </p>
+    <div class="consent-settings glass">
+      <label class="embed-remember">
+        <input type="checkbox" data-consent-toggle="youtube" /> Always load videos
+      </label>
+      <label class="embed-remember">
+        <input type="checkbox" data-consent-toggle="giscus" /> Always load comments
+      </label>
+    </div>
+
+    <h2>E-mails</h2>
+    <p>
+      If you write to me, I use your details to answer you. I delete them once I no longer need them and no law requires
+      me to keep them. The legal basis is handling your request (Art. 6(1)(b) GDPR) or my legitimate interest in
+      answering you (Art. 6(1)(f) GDPR).
+    </p>
+
+    <h2>Transfers to the USA</h2>
+    <p>
+      GitHub, Google and Vercel can process data in the USA. These companies state that they are certified under the
+      EU-U.S. Data Privacy Framework. The European Commission has found that certified companies offer an adequate level
+      of data protection.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You can request access to your data and have it corrected, deleted, restricted or transferred. You can withdraw
+      consent at any time for the future. The switches for this are above, under “Saved consent”.
+    </p>
+    <p>
+      <strong>
+        You can object to processing based on legitimate interest at any time, on grounds relating to your particular
+        situation.
+      </strong>
+    </p>
+    <p>You can also complain to a data protection authority, for example where you live.</p>
+
+    <p>Last updated: December 2026</p>
+  </div>
+</BaseLayout>
