@@ -1,4 +1,9 @@
 ---
+import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { useTranslations, defaultLocale, type Locale } from '@/i18n/ui';
+import Icon from './Icon.astro';
+
 interface Props {
   id: string;
   title: string;
@@ -6,13 +11,33 @@ interface Props {
 }
 
 const { id, title, class: className } = Astro.props;
+const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
+const t = useTranslations(locale);
+
+const posters = import.meta.glob<{ default: ImageMetadata }>('/src/assets/video-posters/*.jpg', { eager: true });
+const poster = posters[`/src/assets/video-posters/${id}.jpg`]?.default;
+if (!poster) throw new Error(`Missing src/assets/video-posters/${id}.jpg`);
 ---
 
-<iframe
-  class:list={[className]}
-  src={`https://www.youtube-nocookie.com/embed/${id}`}
-  title={title}
-  loading="lazy"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  allowfullscreen
-></iframe>
+<div class:list={['video-embed', className]} data-video-embed={id} data-video-title={title}>
+  <Image
+    class="video-embed__poster"
+    src={poster}
+    alt=""
+    widths={[360, 720, 1080]}
+    sizes="(max-width: 700px) 100vw, 700px"
+  />
+  <button type="button" class="video-embed__play" aria-label={`${t('embed.playVideo')}: ${title}`} data-embed-load>
+    <span class="video-embed__play-icon glass">
+      <Icon name="play" />
+    </span>
+  </button>
+  <div class="video-embed__note glass">
+    <span>
+      {t('embed.videoNote')} <a href={getRelativeLocaleUrl(locale, '/privacy')}>{t('footer.privacy')}</a>
+    </span>
+    <label class="embed-remember">
+      <input type="checkbox" data-embed-remember /> {t('embed.rememberVideos')}
+    </label>
+  </div>
+</div>

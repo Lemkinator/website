@@ -1,0 +1,138 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Banner from '@/components/Banner.astro';
+import bannerImg from '@/assets/imprint/banner.jpg';
+---
+
+<BaseLayout
+  title="Datenschutz – Leonard Lemke"
+  description="Welche Daten diese Website verarbeitet und welche Rechte Sie haben."
+  image={bannerImg}
+>
+  <Banner
+    image={bannerImg}
+    title="Datenschutz"
+    imageAlt="KI-generierte abstrakte Grafik von leuchtenden, schwebenden Dokumentenpaneelen"
+  />
+  <div class="content">
+    <p>
+      Diese Website kommt ohne Werbung und ohne Tracking-Cookies aus. Hier lesen Sie, welche Daten trotzdem anfallen und
+      warum.
+    </p>
+
+    <h2>Verantwortlich</h2>
+    <p>
+      Leonard Lemke, E-Mail: <a href="mailto:contact@leonard-lemke.com">contact@leonard-lemke.com</a>
+    </p>
+
+    <h2>Aufruf der Website</h2>
+    <p>
+      Diese Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc., USA. Bei jedem Aufruf speichert GitHub Ihre
+      IP-Adresse, um den Dienst sicher zu betreiben. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren
+      und zuverlässigen Website (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der{' '}
+      <a
+        href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Datenschutzerklärung von GitHub
+      </a>
+      .
+    </p>
+
+    <h2>Besucherstatistik</h2>
+    <p>
+      GoatCounter, ein aus Irland betriebener Dienst, zählt, wie oft Seiten aufgerufen werden. Erfasst werden die Seite,
+      die verweisende Seite, Browser, Betriebssystem, Bildschirmgröße, Sprache und das Land. GoatCounter setzt keine
+      Cookies und speichert Ihre IP-Adresse nicht dauerhaft. Um wiederholte Aufrufe zu erkennen, bleiben IP-Adresse und
+      Browserkennung bis zu acht Stunden im Arbeitsspeicher des Dienstes.
+    </p>
+    <p>
+      Rechtsgrundlage ist mein berechtigtes Interesse zu erfahren, welche Inhalte gelesen werden (Art. 6 Abs. 1 lit. f
+      DSGVO). Mehr dazu in der{' '}
+      <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">
+        Datenschutzerklärung von GoatCounter
+      </a>
+      .
+    </p>
+
+    <h2>Kommentare</h2>
+    <p>
+      Kommentare lädt diese Website erst, wenn Sie auf „Kommentare laden“ klicken oder das direkte Laden erlaubt haben.
+      Mit dem Klick willigen Sie ein, dass Ihr Browser Verbindungen zu giscus (gehostet bei Vercel, USA) und GitHub
+      aufbaut. Beide erhalten dabei Ihre IP-Adresse.
+    </p>
+    <p>
+      Zum Kommentieren melden Sie sich mit Ihrem GitHub-Konto an. giscus speichert dafür ein Anmeldezeichen im lokalen
+      Speicher Ihres Browsers. Ihr Kommentar, Ihr GitHub-Name und Ihr Profilbild sind danach öffentlich auf GitHub
+      sichtbar, bis Sie den Kommentar löschen.
+    </p>
+    <p>
+      Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Mehr dazu in der{' '}
+      <a href="https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md" target="_blank" rel="noopener noreferrer">
+        Datenschutzerklärung von giscus
+      </a>
+      .
+    </p>
+
+    <h2>YouTube-Videos</h2>
+    <p>
+      Videos lädt diese Website erst, wenn Sie auf „Abspielen“ klicken oder das direkte Laden erlaubt haben. Vorher
+      sehen Sie nur ein Vorschaubild von dieser Website. Mit dem Klick willigen Sie ein, dass Ihr Browser eine
+      Verbindung zu YouTube aufbaut. YouTube erhält dabei Ihre IP-Adresse und Angaben zu Browser und aufgerufener Seite
+      und kann Daten auf Ihrem Gerät speichern. Diese Website nutzt den erweiterten Datenschutzmodus von YouTube.
+    </p>
+    <p>
+      Anbieter ist die Google Ireland Limited, Irland. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a
+      DSGVO, § 25 Abs. 1 TDDDG). Mehr dazu in der{' '}
+      <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">
+        Datenschutzerklärung von Google
+      </a>
+      .
+    </p>
+
+    <h2>Gespeicherte Einwilligungen</h2>
+    <p>
+      Auf Wunsch lädt diese Website Videos oder Kommentare künftig direkt. Ihr Browser merkt sich diese Wahl und Ihre
+      Antwort im Einwilligungsbanner im lokalen Speicher, bis Sie sie hier ausschalten oder Ihre Browserdaten löschen:
+    </p>
+    <div class="consent-settings glass">
+      <label class="embed-remember">
+        <input type="checkbox" data-consent-toggle="youtube" /> Videos immer laden
+      </label>
+      <label class="embed-remember">
+        <input type="checkbox" data-consent-toggle="giscus" /> Kommentare immer laden
+      </label>
+    </div>
+
+    <h2>E-Mails</h2>
+    <p>
+      Wenn Sie mir schreiben, verwende ich Ihre Angaben, um Ihnen zu antworten. Ich lösche sie, sobald ich sie nicht
+      mehr brauche und keine gesetzliche Aufbewahrungspflicht besteht. Rechtsgrundlage ist die Bearbeitung Ihrer Anfrage
+      (Art. 6 Abs. 1 lit. b DSGVO) oder mein berechtigtes Interesse, Ihnen zu antworten (Art. 6 Abs. 1 lit. f DSGVO).
+    </p>
+
+    <h2>Übermittlung in die USA</h2>
+    <p>
+      GitHub, Google und Vercel können Daten in den USA verarbeiten. Diese Unternehmen geben an, nach dem EU-U.S. Data
+      Privacy Framework zertifiziert zu sein. Für zertifizierte Unternehmen hat die Europäische Kommission ein
+      angemessenes Datenschutzniveau festgestellt.
+    </p>
+
+    <h2>Ihre Rechte</h2>
+    <p>
+      Sie können Auskunft über Ihre Daten verlangen und sie berichtigen, löschen, einschränken oder übertragen lassen.
+      Eine Einwilligung können Sie jederzeit für die Zukunft widerrufen. Die Schalter dafür finden Sie oben unter
+      „Gespeicherte Einwilligungen“.
+    </p>
+    <p>
+      <strong>
+        Sie können der Verarbeitung aus berechtigtem Interesse jederzeit widersprechen, wenn Ihre besondere Situation
+        dafür Gründe gibt.
+      </strong>
+    </p>
+    <p>Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an Ihrem Wohnort.</p>
+
+    <p>Stand: Dezember 2026</p>
+  </div>
+</BaseLayout>

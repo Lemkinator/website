@@ -4,6 +4,7 @@ import Seo from '@/components/Seo.astro';
 import JsonLd from '@/components/JsonLd.astro';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
+import ConsentBanner from '@/components/ConsentBanner.astro';
 import { defaultLocale, type Locale } from '@/i18n/ui';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
@@ -60,12 +61,14 @@ const goatcounterCode = import.meta.env.PUBLIC_GOATCOUNTER_CODE;
       <slot />
     </main>
     <Footer />
+    <ConsentBanner />
   </body>
 </html>
 <script>
   import { initKonami } from '@/scripts/konami';
   import { initReveal, autoRevealSections } from '@/scripts/reveal';
   import { initMagnetic } from '@/scripts/magnetic';
+  import { initEmbeds } from '@/scripts/embeds';
   initKonami();
   // Must run before initReveal, which collects the [data-reveal] elements this creates.
   autoRevealSections('.content, #experience, #education');
@@ -75,7 +78,8 @@ const goatcounterCode = import.meta.env.PUBLIC_GOATCOUNTER_CODE;
   // .button-pill is safe to init here since it's always server-rendered by
   // this point; .gallery__dot is created client-side by gallery.ts, which
   // calls initMagnetic() itself once its dots exist.
-  initMagnetic('.button-pill');
+  initMagnetic('.button-pill, .glass-button, .video-embed__play-icon');
+  initEmbeds();
 
   console.log(
     '%c leonard-lemke.com ',

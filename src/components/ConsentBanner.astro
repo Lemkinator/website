@@ -1,0 +1,35 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { useTranslations, defaultLocale, type Locale } from '@/i18n/ui';
+
+const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
+const t = useTranslations(locale);
+---
+
+<section class="consent-banner glass" aria-label={t('consent.label')} data-consent-banner hidden>
+  <p>
+    {t('consent.text')} <a href={getRelativeLocaleUrl(locale, '/privacy')}>{t('footer.privacy')}</a>
+  </p>
+  <div class="consent-banner__actions">
+    <button type="button" class="glass-button" data-consent-allow>
+      {t('consent.allow')}
+    </button>
+    <button type="button" class="glass-button" data-consent-deny>
+      {t('consent.deny')}
+    </button>
+    <button type="button" class="consent-banner__close" aria-label={t('consent.close')} data-consent-close>
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+</section>
