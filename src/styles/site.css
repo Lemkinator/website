@@ -322,65 +322,6 @@
 }
 
 @layer layout {
-  .button-pill {
-    display: inline-block;
-    position: relative; /* anchors the ::after glow ring below */
-    margin: 0.3em 0.4em 0.3em 0;
-    border-radius: 999px;
-    background: var(--color-surface);
-    box-shadow: var(--shadow-sm);
-    --mag-x: 0px;
-    --mag-y: 0px;
-    transform: translate(var(--mag-x), var(--mag-y));
-    transition: transform 0.2s ease-out;
-  }
-
-  /* Touch taps leave :hover stuck with no mouseleave, freezing this ring
-     mid-sweep instead of spinning, which reads as a half-missing border. */
-  @media (hover: hover) and (pointer: fine) {
-    .button-pill::after {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: conic-gradient(from var(--border-angle), transparent, var(--color-accent), transparent 40%);
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-
-    .button-pill:hover::after {
-      opacity: 1;
-      animation: border-glow-rotate 3s linear infinite;
-    }
-  }
-
-  .button-pill a,
-  .button-pill {
-    text-decoration: none;
-  }
-
-  .button-pill a {
-    display: block;
-    padding: 0.6em 1.4em;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--color-fg);
-  }
-
-  .button-pill:hover {
-    background: var(--color-accent);
-  }
-
-  .button-pill:hover a {
-    color: #fff;
-  }
 }
 
 @layer layout {
@@ -485,16 +426,14 @@
     opacity: 1;
   }
 
-  /* Same reason as .button-pill::after: sticky touch :hover freezes this
-     ring mid-sweep instead of spinning it. */
+  /* Touch taps leave :hover stuck with no mouseleave, freezing this ring
+     mid-sweep instead of spinning it. */
   @media (hover: hover) and (pointer: fine) {
     .card::after {
       content: '';
       position: absolute;
-      /* .button-pill::after uses inset: -1px so the ring protrudes past the
-         edge; .card has overflow: hidden (its image/video content relies on
-         that), which clipped that protruding half unevenly, so this stays
-         inset: 0 instead. */
+      /* Not a negative inset: .card has overflow: hidden, which would clip
+         the protruding half unevenly. */
       inset: 0;
       border-radius: inherit;
       padding: 1.5px;
@@ -969,7 +908,7 @@
   }
 
   .mobile-image--landscape {
-    max-width: 480px;
+    max-width: min(100%, 480px);
     margin: 0.5em 0;
   }
 
@@ -1146,6 +1085,13 @@
     transition:
       transform 0.2s ease-out,
       background var(--dur-fast) ease;
+  }
+
+  a.glass-button {
+    display: inline-block;
+    margin: 0.3em 0.4em 0.3em 0;
+    text-align: center;
+    text-decoration: none;
   }
 
   .glass-button:hover {
