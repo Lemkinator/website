@@ -49,16 +49,14 @@ const { name, tagline, icon, bannerImage, bannerImageAlt, playStoreUrl, githubUr
     <div id="links" class="section-gap" data-reveal="up">
       <h2>Links</h2>
       {privacyPolicy && (
-        <button class="button-pill">
-          <a href={getRelativeLocaleUrl('de', `/apps/${entry.data.slug}/privacy-policy`)}>Datenschutzerklärung</a>
-        </button>
+        <a class="glass-button" href={getRelativeLocaleUrl('de', `/apps/${entry.data.slug}/privacy-policy`)}>
+          Datenschutzerklärung
+        </a>
       )}
       {githubUrl && (
-        <button class="button-pill">
-          <a target="_blank" rel="noopener noreferrer" aria-label="GitHub" href={githubUrl}>
-            Source Code
-          </a>
-        </button>
+        <a class="glass-button" target="_blank" rel="noopener noreferrer" href={githubUrl}>
+          Source Code
+        </a>
       )}
     </div>
   </div>
