@@ -16,8 +16,8 @@ const t = useTranslations(locale);
 
 const dateFormatted = new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : 'en-US', {
   year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
+  month: 'long',
+  timeZone: 'UTC',
 }).format(lastUpdated);
 ---
 
