@@ -2,7 +2,6 @@ export const APP_DOWNLOADS: Record<string, string> = {
   geticon: '17K +',
   nakbuch: '8000 +',
   oneurl: '90K +',
-  studiportal: '400',
   sudoku: '4000 +',
 };
 

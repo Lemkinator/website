@@ -24,11 +24,11 @@ static HTML/jQuery site in 2026; see git history before that point for the old a
 
 Two collections, each with `en/` and `de/` subdirectories under `src/content/<collection>/`:
 
-- **`apps`**: the 5 Android app landing pages (geticon, nakbuch, oneurl, studiportal, sudoku).
+- **`apps`**: the 4 Android app landing pages (geticon, nakbuch, oneurl, sudoku).
   Frontmatter holds structured fields (`name`, `tagline`, `icon`, `bannerImage`, `playStoreUrl`,
   `downloads`, `privacyPolicy.*`); the MDX body holds the actual prose/screenshots/videos.
-  `privacyPolicy` frontmatter drives `src/pages/apps/[slug]/privacy-policy.astro`: the 5
-  privacy-policy pages are one template, not 5 separate files.
+  `privacyPolicy` frontmatter drives `src/pages/apps/[slug]/privacy-policy.astro`: the 4
+  privacy-policy pages are one template, not 4 separate files.
 - **`media`**: the FPV/cinematic video projects (2000, accelerate, light-utopia, ventimiglia,
   san-gottardo, cala-del-forte-ventimiglia, st-tropez, les-issambres, crestatx,
   formentor, es-colomer, platja-de-muro, albercutx, workation-26).
@@ -59,7 +59,7 @@ writing the prompt and wiring the resulting file in, never generating it.
 
 Two prompt templates:
 
-- **Abstract** (home, about, apps index, the 5 individual app banners, imprint, 404, `/media`
+- **Abstract** (home, about, apps index, the 4 individual app banners, imprint, 404, `/media`
   index): `Abstract dark banner: <subject-relevant motif>, periwinkle-blue (#7d97ff) glow on
   near-black background, <2-3 word mood>. No text, no logos, no readable script/UI/branding.`
 - **Photoreal** (every individual media project): `Abstract dark banner: <the actual scene from
