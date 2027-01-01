@@ -59,7 +59,7 @@ writing the prompt and wiring the resulting file in, never generating it.
 
 Two prompt templates:
 
-- **Abstract** (home, about, apps index/WSA, the 5 individual app banners, imprint, 404, `/media`
+- **Abstract** (home, about, apps index, the 5 individual app banners, imprint, 404, `/media`
   index): `Abstract dark banner: <subject-relevant motif>, periwinkle-blue (#7d97ff) glow on
   near-black background, <2-3 word mood>. No text, no logos, no readable script/UI/branding.`
 - **Photoreal** (every individual media project): `Abstract dark banner: <the actual scene from
