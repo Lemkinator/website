@@ -26,6 +26,8 @@ export default defineConfig({
   redirects: {
     '/impressum': '/imprint/',
     '/de/impressum': '/de/imprint/',
+    '/apps/wsa': '/apps/',
+    '/de/apps/wsa': '/de/apps/',
     '/rr': 'https://www.youtube.com/watch?v=oHg5SJYRHA0',
   },
   // Every page's CSS is a few KiB; a separate file costs a render-blocking
