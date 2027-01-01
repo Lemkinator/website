@@ -28,6 +28,10 @@ export default defineConfig({
     '/de/impressum': '/de/imprint/',
     '/apps/wsa': '/apps/',
     '/de/apps/wsa': '/de/apps/',
+    '/apps/studiportal': 'https://github.com/Lemkinator/Studiportal',
+    '/apps/studiportal/privacy-policy': 'https://github.com/Lemkinator/Studiportal',
+    '/de/apps/studiportal': 'https://github.com/Lemkinator/Studiportal',
+    '/de/apps/studiportal/privacy-policy': 'https://github.com/Lemkinator/Studiportal',
     '/rr': 'https://www.youtube.com/watch?v=oHg5SJYRHA0',
   },
   // Every page's CSS is a few KiB; a separate file costs a render-blocking
